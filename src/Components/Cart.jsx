@@ -1,0 +1,49 @@
+import { CartContext } from "../store/shopping-cart-context";
+import { useContext } from "react";
+import CartItem from "./CartItem";
+import carbonNeutral from "../../public/icon-carbon-neutral.svg";
+export default function Cart() {
+  const { cart, setIsOpen } = useContext(CartContext);
+  const wholeTotal = cart.reduce(
+    (acc, item) => acc + item.quantity * item.price,
+    0
+  );
+  return (
+    <div className="cart">
+      <h2 className="cart-heading">Your Cart({cart.length})</h2>
+      {cart.length === 0 ? (
+        <div className="empty-cart">
+          <img
+            src="../public/illustration-empty-cart.svg"
+            alt="empty Cart"
+            className="empty-cart-img"
+          />
+          <p>Your added items will appear here</p>
+        </div>
+      ) : (
+        <>
+          {cart.map((product) => (
+            <CartItem product={product} />
+          ))}
+          <div className="whole-total">
+            <span>Order Total</span>
+            <span className="whole-total-value">${wholeTotal.toFixed(2)}</span>
+          </div>
+          <div className="carbon-neutral">
+            <img src={carbonNeutral} alt="A Carbon neutral icon" />
+            <p>
+              This is <span className="bold">carbon neutral</span> delivery
+            </p>
+          </div>
+
+          <button
+            className="confirm-order"
+            onClick={() => setIsOpen((prevState) => !prevState)}
+          >
+            Confirm Order
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
