@@ -1,12 +1,59 @@
-# React + Vite
+🛒 Dessert Shop – Shopping Cart App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based shopping cart application where users can browse desserts, add/remove items, update quantities, and confirm their order with a smooth checkout experience.
 
-Currently, two official plugins are available:
+✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+📋 Product Listing – Displays desserts from a JSON file.
 
-## Expanding the ESLint configuration
+➕ Add to Cart – Add items to the cart with a single click.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🔄 Increment/Decrement – Adjust item quantities directly in the cart or product list.
+
+❌ Remove Items – Delete products from the cart.
+
+💰 Dynamic Totals – Automatically calculates item totals and overall order cost.
+
+✅ Checkout Dialog – Order confirmation popup with a summary of items.
+
+🌱 Carbon Neutral Notice – Includes a fun eco-friendly delivery message.
+
+🧹 Empty Cart State – Shows a placeholder illustration when no items are in the cart.
+
+🖼️ Screenshots
+🛒 Empty Cart
+![App Screenshot](./src/images/empty-cart.png)
+
+🍰 Active Cart
+![App Screenshot](./src/images/active-state.png)
+
+✅ Checkout Confirmation
+![App Screenshot](./src/images/checkout-state.png)
+
+🚀 Getting Started
+
+Prerequisites
+Node.js (v16 or later)
+npm or yarn
+
+🏗️ Tech Stack
+
+⚛️ React (useState, useContext)
+📦 Context API (for cart state management)
+🎨 CSS (custom styling)
+📄 JSON (for product data)
+
+📂 Project Structure
+src/
+┣ Components/
+┃ ┣ Product.jsx
+┃ ┣ Cart.jsx
+┃ ┣ CartItem.jsx
+┃ ┣ Dialog.jsx
+┃ ┣ ConfirmationItem.jsx
+┃ ┗ ...
+┣ store/
+┃ ┗ shopping-cart-context.js
+┣ data.json
+┣ App.jsx
+┣ App.css
