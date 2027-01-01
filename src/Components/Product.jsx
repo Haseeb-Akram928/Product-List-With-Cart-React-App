@@ -33,6 +33,9 @@ export default function Product({ product, isSelected, quantity }) {
     <div className="product">
       <div className="product-photo" ref={controlsRef}>
         <img
+          loading="lazy"
+          width="502"
+          height="480"
           src={publicUrl(product.image.desktop)}
           alt={`${product.name}`}
           className={`product-img ${isSelected ? "active" : ""}`}
