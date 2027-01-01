@@ -24,6 +24,7 @@ function isServed(src) {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
 
@@ -74,5 +75,16 @@ describe("cart", () => {
       screen.queryByText("Your added items will appear here")
     ).not.toBeInTheDocument();
     expect(screen.getAllByText("$13.50")[0]).toBeInTheDocument();
+  });
+
+  test("renders its lists without React warnings", async () => {
+    const consoleError = vi.spyOn(console, "error");
+    const user = userEvent.setup();
+    render(<App />);
+
+    await addProduct(user, 0);
+    await user.click(screen.getByText("Confirm Order"));
+
+    expect(consoleError).not.toHaveBeenCalled();
   });
 });

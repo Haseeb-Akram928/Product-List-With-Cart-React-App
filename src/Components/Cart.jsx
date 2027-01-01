@@ -24,7 +24,7 @@ export default function Cart() {
       ) : (
         <>
           {cart.map((product) => (
-            <CartItem product={product} />
+            <CartItem product={product} key={product.id} />
           ))}
           <div className="whole-total">
             <span>Order Total</span>

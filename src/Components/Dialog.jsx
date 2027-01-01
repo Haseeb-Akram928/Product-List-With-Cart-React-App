@@ -21,7 +21,7 @@ function Dialog() {
         <p className="margin-zero">We hope you enjoy your food!</p>
         <div className="orders">
           {cart.map((product) => (
-            <ConfirmationItem product={product} />
+            <ConfirmationItem product={product} key={product.id} />
           ))}
           <div className="orders-total">
             <span>Order Total</span>
