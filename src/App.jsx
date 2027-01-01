@@ -56,7 +56,7 @@ function App() {
 
   return (
     <CartContext.Provider value={cartCtx}>
-      <div className="container">
+      <div className="container" inert={isOpen}>
         <div>
           <h1 className="main-heading">Desserts</h1>
           <div className="products">
@@ -73,8 +73,8 @@ function App() {
           </div>
         </div>
         <Cart />
-        <Dialog />
       </div>
+      <Dialog />
     </CartContext.Provider>
   );
 }

@@ -100,3 +100,57 @@ describe("cart", () => {
     expect(consoleError).not.toHaveBeenCalled();
   });
 });
+
+describe("order confirmation", () => {
+  async function openConfirmation() {
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    await addProduct(user, 0);
+    await user.click(screen.getByRole("button", { name: "Confirm Order" }));
+    return {
+      user,
+      page: container.querySelector(".container"),
+      popup: screen.getByRole("dialog", { name: "Order Confirmed" }),
+    };
+  }
+
+  test("is only rendered once the order is confirmed", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await addProduct(user, 0);
+    expect(screen.queryByText("Order Confirmed")).not.toBeInTheDocument();
+  });
+
+  test("takes focus and blocks the page behind it", async () => {
+    const { page, popup } = await openConfirmation();
+    expect(popup).toHaveFocus();
+    expect(page).toHaveAttribute("inert");
+  });
+
+  test("stays open when its content is clicked", async () => {
+    const { user, popup } = await openConfirmation();
+    await user.click(screen.getByText("We hope you enjoy your food!"));
+    expect(popup).toBeInTheDocument();
+  });
+
+  test.each([
+    ["the backdrop", (user, popup) => user.click(popup.parentElement)],
+    ["Escape", (user) => user.keyboard("{Escape}")],
+  ])("closes with %s, keeping the cart", async (_, close) => {
+    const { user, page, popup } = await openConfirmation();
+    await close(user, popup);
+
+    expect(popup).not.toBeInTheDocument();
+    expect(page).not.toHaveAttribute("inert");
+    expect(screen.getByText("Your Cart(1)")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Confirm Order" })).toHaveFocus();
+  });
+
+  test("starting a new order empties the cart", async () => {
+    const { user, popup } = await openConfirmation();
+    await user.click(screen.getByRole("button", { name: "Start New Order" }));
+
+    expect(popup).not.toBeInTheDocument();
+    expect(screen.getByText("Your Cart(0)")).toHaveFocus();
+  });
+});
