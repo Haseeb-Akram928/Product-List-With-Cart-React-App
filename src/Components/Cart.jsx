@@ -1,7 +1,8 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
 import CartItem from "./CartItem";
-import carbonNeutral from "../../public/icon-carbon-neutral.svg";
+import carbonNeutral from "../assets/icon-carbon-neutral.svg";
+import emptyCart from "../assets/illustration-empty-cart.svg";
 export default function Cart() {
   const { cart, setIsOpen } = useContext(CartContext);
   const wholeTotal = cart.reduce(
@@ -14,7 +15,7 @@ export default function Cart() {
       {cart.length === 0 ? (
         <div className="empty-cart">
           <img
-            src="../public/illustration-empty-cart.svg"
+            src={emptyCart}
             alt="empty Cart"
             className="empty-cart-img"
           />

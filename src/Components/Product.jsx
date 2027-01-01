@@ -1,15 +1,16 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
-import addToCartBtn from "../../public/icon-add-to-cart.svg";
-import incrementIcon from "../../public/icon-increment-quantity.svg";
-import decrementIcon from "../../public/icon-decrement-quantity.svg";
+import { publicUrl } from "../helpers";
+import addToCartBtn from "../assets/icon-add-to-cart.svg";
+import incrementIcon from "../assets/icon-increment-quantity.svg";
+import decrementIcon from "../assets/icon-decrement-quantity.svg";
 export default function Product({ product, isSelected, quantity }) {
   const { addToCart, incrementProduct, decrementProduct } =
     useContext(CartContext);
   return (
     <div className="product">
       <img
-        src={product.image.desktop}
+        src={publicUrl(product.image.desktop)}
         alt={`${product.name}`}
         className={`product-img ${isSelected ? "active" : ""}`}
       />

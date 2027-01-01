@@ -1,6 +1,6 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
-import removeProduct from "../../public/icon-remove-item.svg";
+import removeProduct from "../assets/icon-remove-item.svg";
 export default function CartItem({ product }) {
   const { removeFromCart } = useContext(CartContext);
   const total = product.quantity * product.price;

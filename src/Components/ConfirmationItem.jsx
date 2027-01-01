@@ -1,10 +1,12 @@
+import { publicUrl } from "../helpers";
+
 function ConfirmationItem({ product }) {
   const total = product.quantity * product.price;
   return (
     <div className="confirmed-item">
       <div className="prices">
         <img
-          src={product.image.thumbnail}
+          src={publicUrl(product.image.thumbnail)}
           alt={product.name}
           className="confirmation-img"
         />

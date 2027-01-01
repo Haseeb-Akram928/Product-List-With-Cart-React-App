@@ -1,6 +1,6 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
-import orderConfirmed from "../../public/icon-order-confirmed.svg";
+import orderConfirmed from "../assets/icon-order-confirmed.svg";
 import ConfirmationItem from "./ConfirmationItem";
 function Dialog() {
   const { isOpen, cart, handleConfirmOrder, setIsOpen } =
