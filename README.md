@@ -16,15 +16,13 @@ A React-based shopping cart application where users can browse desserts, add/rem
 
 ## 🖼️ Screenshots
 
-_Taken before the cart heading counted every item; it now shows the total quantity instead of the number of different desserts._
-
 ### 🛒 Empty Cart
 
 ![Dessert list next to an empty cart](./src/images/empty-cart.png)
 
 ### 🍰 Active Cart
 
-![Dessert list with four desserts in the cart](./src/images/active-state.png)
+![Dessert list with three different desserts in the cart](./src/images/active-state.png)
 
 ### ✅ Checkout Confirmation
 
@@ -32,7 +30,7 @@ _Taken before the cart heading counted every item; it now shows the total quanti
 
 ## 🚀 Getting Started
 
-You need [Node.js](https://nodejs.org/) 24 LTS (24.15 or later) and npm.
+You need [Node.js](https://nodejs.org/) 24.15 or later (22.22.2 or later in the 22 series also works) and npm.
 
 ```bash
 git clone https://github.com/Haseeb-Akram928/Product-List-With-Cart-React-App.git
