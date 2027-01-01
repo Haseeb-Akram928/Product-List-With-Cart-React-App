@@ -28,6 +28,19 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+// Keep this test first: React reports a missing key only once per component,
+// so an earlier test would use up the warning.
+test("renders its lists without React warnings", async () => {
+  const consoleError = vi.spyOn(console, "error");
+  const user = userEvent.setup();
+  render(<App />);
+
+  await addProduct(user, 0);
+  await user.click(screen.getByText("Confirm Order"));
+
+  expect(consoleError).not.toHaveBeenCalled();
+});
+
 describe("images", () => {
   test.each(products)("every $name image exists in public/", ({ image }) => {
     const missing = Object.values(image)
@@ -130,19 +143,10 @@ describe("cart", () => {
 
     expect(screen.getByText("Your Cart(1)")).toHaveFocus();
     expect(screen.getByText("1x")).toBeInTheDocument();
-    expect(screen.getAllByText("$7.00")).not.toHaveLength(0);
+    expect(
+      screen.getByRole("button", { name: /^Remove Vanilla Bean/ })
+    ).toBeInTheDocument();
     expect(screen.queryByText("$13.50")).not.toBeInTheDocument();
-  });
-
-  test("renders its lists without React warnings", async () => {
-    const consoleError = vi.spyOn(console, "error");
-    const user = userEvent.setup();
-    render(<App />);
-
-    await addProduct(user, 0);
-    await user.click(screen.getByText("Confirm Order"));
-
-    expect(consoleError).not.toHaveBeenCalled();
   });
 });
 
