@@ -77,6 +77,18 @@ describe("cart", () => {
     expect(screen.getAllByText("$13.50")[0]).toBeInTheDocument();
   });
 
+  test("heading counts every item, not just distinct products", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByText("Your Cart(0)")).toBeInTheDocument();
+
+    await addProduct(user, 0);
+    await user.click(screen.getByAltText("a add + icon"));
+    await addProduct(user, 0);
+
+    expect(screen.getByText("Your Cart(3)")).toBeInTheDocument();
+  });
+
   test("renders its lists without React warnings", async () => {
     const consoleError = vi.spyOn(console, "error");
     const user = userEvent.setup();

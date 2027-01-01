@@ -1,15 +1,13 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
+import { getOrderTotal } from "../helpers";
 import orderConfirmed from "../assets/icon-order-confirmed.svg";
 import ConfirmationItem from "./ConfirmationItem";
 function Dialog() {
   const { isOpen, cart, handleConfirmOrder, setIsOpen } =
     useContext(CartContext);
 
-  const grandTotal = cart.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0
-  );
+  const grandTotal = getOrderTotal(cart);
   return (
     <div
       className={`overlay ${isOpen ? "active" : ""}`}
