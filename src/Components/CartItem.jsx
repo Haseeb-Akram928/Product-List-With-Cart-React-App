@@ -1,7 +1,7 @@
 import { CartContext } from "../store/shopping-cart-context";
 import { useContext } from "react";
-import removeProduct from "../../public/icon-remove-item.svg";
-export default function CartItem({ product }) {
+import removeProduct from "../assets/icon-remove-item.svg";
+export default function CartItem({ product, onRemoved }) {
   const { removeFromCart } = useContext(CartContext);
   const total = product.quantity * product.price;
   return (
@@ -16,12 +16,17 @@ export default function CartItem({ product }) {
           <span className="semibold-total">${total.toFixed(2)}</span>
         </div>
       </div>
-      <img
-        src={removeProduct}
-        alt=""
+      <button
+        type="button"
         className="remove-product"
-        onClick={() => removeFromCart(product.id)}
-      />
+        aria-label={`Remove ${product.name} from cart`}
+        onClick={() => {
+          removeFromCart(product.id);
+          onRemoved();
+        }}
+      >
+        <img src={removeProduct} alt="" />
+      </button>
     </div>
   );
 }

@@ -76,7 +76,7 @@ h3 {
   }
 }
 
-.product {
+.product-photo {
   position: relative;
 }
 
@@ -89,6 +89,7 @@ h3 {
 }
 
 .remove-product {
+  background: none;
   border: 1px solid rgba(0, 0, 0, 0.7);
   border-radius: 50%;
   padding: 0.2rem;
@@ -150,7 +151,6 @@ h3 {
   cursor: pointer;
   border-radius: 100px;
   border: none;
-  outline: none;
   width: 100%;
   background-color: hsl(14, 86%, 42%);
   padding: 0.8rem 0.5rem;
@@ -165,6 +165,7 @@ h3 {
 
 /* Product */
 .product-img {
+  height: auto;
   border-radius: 12px;
   object-fit: cover;
   border: 3px solid transparent;
@@ -200,21 +201,17 @@ h3 {
   font-weight: 600;
 }
 
-.special-div {
-  display: flex;
-  gap: 1rem;
-}
-
-.special-div span {
-  font-size: 0.9rem;
-}
-
 /* Buttons */
 .btn-div {
   position: absolute;
-  top: 14rem;
+  /* Centred on the bottom edge of the photo at every photo size */
+  top: 100%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
   background-color: hsl(20, 50%, 98%);
   font-family: "Red Hat Text", sans-serif;
   padding: 0.5rem 0.8rem;
@@ -231,11 +228,21 @@ h3 {
 }
 
 .add-to-cart-btn {
-  display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 1rem;
+  color: inherit;
+}
+
+.add-to-cart-btn span {
+  font-size: 0.9rem;
 }
 
 .btn {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: none;
   border: 1px solid hsl(20, 50%, 98%);
   border-radius: 100px;
   padding: 0.2rem;
@@ -263,29 +270,37 @@ h3 {
   display: flex;
   justify-content: center;
   align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease;
+  animation: fade-in 0.3s ease;
   z-index: 9999;
-}
-
-.overlay.active {
-  opacity: 1;
-  visibility: visible;
 }
 
 .popup {
   background: hsl(20, 50%, 98%);
   width: 400px;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
   padding: 1.5rem;
   border-radius: 10px;
   box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
-  transform: translateY(100%);
-  transition: transform 0.4s ease;
+  animation: slide-up 0.4s ease;
 }
 
-.overlay.active .popup {
-  transform: translateY(0);
+/* Only focused from code so that screen readers announce the popup */
+.popup:focus {
+  outline: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 /* Confirmation Item */
@@ -307,6 +322,7 @@ h3 {
 
 .confirmed-item {
   display: flex;
+  gap: 1rem;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid hsl(10, 10%, 85%);

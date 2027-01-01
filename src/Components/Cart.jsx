@@ -1,20 +1,39 @@
 import { CartContext } from "../store/shopping-cart-context";
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
+import { getOrderTotal, getTotalQuantity } from "../helpers";
 import CartItem from "./CartItem";
-import carbonNeutral from "../../public/icon-carbon-neutral.svg";
+import carbonNeutral from "../assets/icon-carbon-neutral.svg";
+import emptyCart from "../assets/illustration-empty-cart.svg";
 export default function Cart() {
-  const { cart, setIsOpen } = useContext(CartContext);
-  const wholeTotal = cart.reduce(
-    (acc, item) => acc + item.quantity * item.price,
-    0
-  );
+  const { cart, isOpen, setIsOpen } = useContext(CartContext);
+  const headingRef = useRef(null);
+  const confirmRef = useRef(null);
+  const wasOpen = useRef(false);
+  const wholeTotal = getOrderTotal(cart);
+
+  // Give keyboard focus back to the cart when the confirmation closes
+  useEffect(() => {
+    if (wasOpen.current && !isOpen) {
+      (confirmRef.current ?? headingRef.current).focus();
+    }
+    wasOpen.current = isOpen;
+  }, [isOpen]);
+
   return (
     <div className="cart">
-      <h2 className="cart-heading">Your Cart({cart.length})</h2>
+      <h2
+        className="cart-heading"
+        ref={headingRef}
+        tabIndex={-1}
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        Your Cart({getTotalQuantity(cart)})
+      </h2>
       {cart.length === 0 ? (
         <div className="empty-cart">
           <img
-            src="../public/illustration-empty-cart.svg"
+            src={emptyCart}
             alt="empty Cart"
             className="empty-cart-img"
           />
@@ -23,14 +42,18 @@ export default function Cart() {
       ) : (
         <>
           {cart.map((product) => (
-            <CartItem product={product} />
+            <CartItem
+              product={product}
+              key={product.id}
+              onRemoved={() => headingRef.current.focus({ preventScroll: true })}
+            />
           ))}
           <div className="whole-total">
             <span>Order Total</span>
             <span className="whole-total-value">${wholeTotal.toFixed(2)}</span>
           </div>
           <div className="carbon-neutral">
-            <img src={carbonNeutral} alt="A Carbon neutral icon" />
+            <img src={carbonNeutral} alt="" />
             <p>
               This is <span className="bold">carbon neutral</span> delivery
             </p>
@@ -38,6 +61,7 @@ export default function Cart() {
 
           <button
             className="confirm-order"
+            ref={confirmRef}
             onClick={() => setIsOpen((prevState) => !prevState)}
           >
             Confirm Order
