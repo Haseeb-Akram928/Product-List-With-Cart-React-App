@@ -83,10 +83,55 @@ describe("cart", () => {
     expect(screen.getByText("Your Cart(0)")).toBeInTheDocument();
 
     await addProduct(user, 0);
-    await user.click(screen.getByAltText("a add + icon"));
+    await user.click(
+      screen.getByRole("button", {
+        name: "Increase quantity of Waffle with Berries",
+      })
+    );
     await addProduct(user, 0);
 
     expect(screen.getByText("Your Cart(3)")).toBeInTheDocument();
+  });
+
+  test("quantity can be changed with the keyboard alone", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const waffle = { name: /Waffle with Berries/ };
+
+    await user.tab();
+    expect(
+      screen.getByRole("button", { name: "Add to Cart: Waffle with Berries" })
+    ).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+    const [increase, decrease] = screen.getAllByRole("button", waffle);
+    expect(increase).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("Your Cart(2)")).toBeInTheDocument();
+
+    await user.tab();
+    expect(decrease).toHaveFocus();
+    await user.keyboard("{Enter}{Enter}");
+    expect(screen.getByText("Your Cart(0)")).toBeInTheDocument();
+    expect(screen.getByRole("button", waffle)).toHaveFocus();
+  });
+
+  test("removes only the chosen product", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await addProduct(user, 0);
+    await addProduct(user, 0);
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Remove Waffle with Berries from cart",
+      })
+    );
+
+    expect(screen.getByText("Your Cart(1)")).toHaveFocus();
+    expect(screen.getByText("1x")).toBeInTheDocument();
+    expect(screen.getAllByText("$7.00")).not.toHaveLength(0);
+    expect(screen.queryByText("$13.50")).not.toBeInTheDocument();
   });
 
   test("renders its lists without React warnings", async () => {

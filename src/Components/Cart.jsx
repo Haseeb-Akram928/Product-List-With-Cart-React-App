@@ -21,7 +21,13 @@ export default function Cart() {
 
   return (
     <div className="cart">
-      <h2 className="cart-heading" ref={headingRef} tabIndex={-1}>
+      <h2
+        className="cart-heading"
+        ref={headingRef}
+        tabIndex={-1}
+        aria-live="polite"
+        aria-atomic="true"
+      >
         Your Cart({getTotalQuantity(cart)})
       </h2>
       {cart.length === 0 ? (
@@ -36,14 +42,18 @@ export default function Cart() {
       ) : (
         <>
           {cart.map((product) => (
-            <CartItem product={product} key={product.id} />
+            <CartItem
+              product={product}
+              key={product.id}
+              onRemoved={() => headingRef.current.focus({ preventScroll: true })}
+            />
           ))}
           <div className="whole-total">
             <span>Order Total</span>
             <span className="whole-total-value">${wholeTotal.toFixed(2)}</span>
           </div>
           <div className="carbon-neutral">
-            <img src={carbonNeutral} alt="A Carbon neutral icon" />
+            <img src={carbonNeutral} alt="" />
             <p>
               This is <span className="bold">carbon neutral</span> delivery
             </p>
