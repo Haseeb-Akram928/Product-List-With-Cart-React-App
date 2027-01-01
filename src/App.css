@@ -76,7 +76,7 @@ h3 {
   }
 }
 
-.product {
+.product-photo {
   position: relative;
 }
 
@@ -203,9 +203,10 @@ h3 {
 /* Buttons */
 .btn-div {
   position: absolute;
-  top: 14rem;
+  /* Centred on the bottom edge of the photo at every photo size */
+  top: 100%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   display: flex;
   justify-content: space-between;
   align-items: center;
